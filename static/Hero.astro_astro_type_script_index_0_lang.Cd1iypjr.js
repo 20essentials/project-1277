@@ -1,0 +1,1 @@
+import{$ as a,a as o}from"./functions.Da7jTUYF.js";const s=a(".am-cursor");o(".am-button").map(t=>{t.innerHTML=t.textContent.split("").map((e,n)=>`<span style="transition-delay: ${n*40}ms;" class="am-char">${e}</span>`).join("")});document.addEventListener("mousemove",t=>{s.style.left=`${t.clientX}px`,s.style.top=`${t.clientY}px`});
