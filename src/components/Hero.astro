@@ -1,0 +1,78 @@
+---
+import Camera from './Camera.astro';
+---
+
+<Camera />
+
+<aside class='am-cursor'></aside>
+<button class='am-button'>홈페이지</button>
+<button class='am-button'>회사 소개</button>
+<button class='am-button'>문의하기</button>
+<button class='am-button'>블로그 게시판</button>
+<button class='am-button'>서비스 안내</button>
+<button class='am-button'>채용 정보</button>
+<button class='am-button'>고객 지원센터</button>
+<button class='am-button'>고객 후기</button>
+<button class='am-button'>가격 안내</button>
+
+
+<script>
+  import { $, $$ } from '@/utils/functions';
+  const $cursor = $<HTMLElement>('.am-cursor');
+  $$<HTMLButtonElement>('.am-button').map(button => {
+    button.innerHTML = button.textContent
+      .split('')
+      .map(
+        (char, i) =>
+          `<span style="transition-delay: ${i * 40}ms;" class="am-char">${char}</span>`
+      )
+      .join('');
+  });
+
+  document.addEventListener('mousemove', e => {
+    $cursor.style.left = `${e.clientX}px`;
+    $cursor.style.top = `${e.clientY}px`;
+  });
+</script>
+
+<style is:global>
+  .am-cursor {
+    opacity: 0;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    width: 0.8vmax;
+    height: 0.8vmax;
+    background-color: #fff;
+    pointer-events: none;
+    z-index: 50%;
+    box-shadow:
+      0 0 0.5vmax #fff,
+      0 0 1vmax #fff;
+  }
+
+  .am-button {
+    background-color: transparent;
+    font-size: 2.4vmax;
+    color: #333;
+    border: none;
+    font-weight: 400;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-transform: uppercase;
+
+    .am-char {
+      transition: text-shadow 0.3s ease, color 0.3s ease;
+    }
+
+    &:hover {
+      .am-char {
+        text-shadow:
+          0 0 0.5vmax #fff,
+          0 0 1vmax #fff;
+        color: #fff;
+      }
+    }
+  }
+</style>

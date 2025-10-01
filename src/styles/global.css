@@ -1,0 +1,26 @@
+* {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  cursor: none;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  background-color: #000;
+  flex-wrap: wrap;
+  place-content: center;
+  flex-direction: column;
+  gap: 0.6vmax;
+  overflow: hidden;
+  
+
+  &:hover {
+    .am-cursor {
+      opacity: 1;
+    }
+  }
+}
